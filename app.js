@@ -47,7 +47,10 @@
   };
   function updateHeader() {
     $('#header').classList.toggle('scrolled',scrollY>4);
-    const current = ['resources','about','service-models','solutions'].find(k=>$('#'+k).getBoundingClientRect().top < innerHeight*.37);
+    const current = ['resources','about','service-models','solutions'].find(k=>{
+      const section=$('#'+k);
+      return section && !section.hidden && section.getBoundingClientRect().top < innerHeight*.37;
+    });
     active(current || 'home');
   }
   window.addEventListener('scroll',updateHeader,{passive:true});
