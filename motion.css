@@ -272,3 +272,37 @@ footer .sonic-field::before{animation-duration:6s}
     opacity:0;
   }
 }
+
+/* Only the Hydrogen word in the two headings is animated. */
+.hydrogen-word {
+  display:inline-block;position:relative;white-space:nowrap;
+  color:#1e90ff;
+}
+.hydrogen-word-text {text-shadow:0 0 .48em #1e90ff45}
+.hydrogen-word-trace {
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  color:#1e90ff;opacity:0;pointer-events:none;
+}
+.hydrogen-word-trace g > path:not(.hydrogen-word-fill) {
+  fill:none;stroke:#a2e1ff;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+}
+.hydrogen-word-trace .hydrogen-word-fill {fill:currentColor;opacity:0}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .hydrogen-word.is-writing .hydrogen-word-text {animation:hyd-word-final 1.9s linear both}
+  .hydrogen-word.is-writing .hydrogen-word-trace {
+    filter:drop-shadow(0 0 2px #1e90ff);
+    animation:hyd-word-overlay 1.9s linear both;
+  }
+  .hydrogen-word.is-writing .hydrogen-word-trace g > path:not(.hydrogen-word-fill) {
+    animation:hyd-word-line .37s ease-out var(--letter-delay,0ms) both;
+  }
+  .hydrogen-word.is-writing .hydrogen-word-fill {
+    animation:hyd-word-fill .27s ease-out calc(var(--letter-delay,0ms) + 250ms) both;
+  }
+}
+@keyframes hyd-word-line {to{stroke-dashoffset:0}}
+@keyframes hyd-word-fill {to{opacity:1}}
+@keyframes hyd-word-final {0%,87%{opacity:0}100%{opacity:1}}
+@keyframes hyd-word-overlay {0%,87%{opacity:1}100%{opacity:0}}
+@media (forced-colors:active) {.hydrogen-word {color:CanvasText}.hydrogen-word-text{text-shadow:none}}
