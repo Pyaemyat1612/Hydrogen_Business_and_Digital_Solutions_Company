@@ -27,7 +27,7 @@
     const run = playing && !document.hidden;
     document.documentElement.classList.toggle('background-active',run && !dialog);
     document.documentElement.classList.toggle('background-enabled',playing);
-    if (dialog === example) {
+    if (example && dialog === example) {
       const label = (playing ? 'Pause' : 'Play') + ' background animation';
       exampleControl.title = label;
       exampleControl.setAttribute('aria-label',label);
@@ -250,14 +250,16 @@
     exampleMotion = exampleControl.dataset.playing !== 'true';
     sync();
   });
-  example.querySelector('.close').after(exampleControl);
+  example?.querySelector('.close')?.after(exampleControl);
   const fields = [
     ['#home','hero',0], ['.divisions','divisions',1.9],
     ['#solutions','solutions',4.1], ['#about','about',6.4], ['#faq','faq',2.5],
-    ['footer','footer',8.5], ['#example .inside','example',1.5], ['#brief .inside','brief',5.3]
+    ['.catalog-top','banner',2.2], ['.catalog-body','directory',7.3],
+    ['body:not(:has(main.catalog)) footer','footer',8.5], ['#example .inside','example',1.5], ['#brief .inside','brief',5.3]
   ];
   for(const [selector,shape,phase] of fields) {
     const section=document.querySelector(selector);
+    if (!section) continue;
     const layer=document.createElement('div');
     layer.className='sonic-field';
     layer.setAttribute('aria-hidden','true');

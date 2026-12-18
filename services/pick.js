@@ -1,4 +1,21 @@
 (() => {
+  const catalog = document.querySelector('main.catalog');
+  catalog.id = 'main-content';
+  const inner = catalog.querySelector('.container');
+  const masthead = inner.querySelector('.catalog-header');
+  const top = document.createElement('div');
+  top.className = 'catalog-top hydrogen-gradient--aurora-bloom';
+  const wrap = document.createElement('div');
+  wrap.className = 'container';
+  masthead.before(top);
+  wrap.append(masthead);
+  top.append(wrap);
+  const body = document.createElement('div');
+  body.className = 'catalog-body';
+  inner.before(body);
+  body.append(inner);
+  body.before(top);
+
   if (new URLSearchParams(location.search).get('pick') !== '1') return;
   const storeKey = 'hydrogen-services';
   const status = document.createElement('p');
