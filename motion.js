@@ -169,7 +169,7 @@
     const ctx=s.ctx;
     ctx.clearRect(0,0,s.w,s.h);
     ctx.globalCompositeOperation='lighter';
-    if ((s.shape==='faq' && !s.stacked) || s.shape==='directory') {
+    if (s.shape==='directory') {
       rings(s,t);
       return;
     }
@@ -254,13 +254,15 @@
   example?.querySelector('.close')?.after(exampleControl);
   const fields = [
     ['#home','hero',0], ['.divisions','divisions',1.9],
-    ['#solutions','solutions',4.1], ['#about','about',6.4], ['#faq','faq',2.5],
+    ['#solutions','solutions',4.1], ['#about','about',6.4],
+    ['#identity','footer',2.9], ['#why-hydrogen','solutions',5.5],
+    ['#standards','footer',7.2], ['#faq','faq',2.5],
     ['.catalog-top','hero',0], ['.catalog-body','solutions',4.1,true],
     ['body:not(:has(main.catalog)) footer','footer',8.5], ['#example .inside','example',1.5], ['#brief .inside','brief',5.3]
   ];
   for(const [selector,shape,phase,sticky] of fields) {
     const section=document.querySelector(selector);
-    if (!section) continue;
+    if (!section || section.hidden) continue;
     const layer=document.createElement('div');
     layer.className='sonic-field';
     layer.setAttribute('aria-hidden','true');

@@ -25,7 +25,7 @@
   wrap.append(masthead);
   top.append(wrap);
   const body = document.createElement('div');
-  body.className = 'catalog-body';
+  body.className = 'catalog-body hydrogen-gradient--horizon-arc';
   inner.before(body);
   body.append(inner);
   body.before(top);

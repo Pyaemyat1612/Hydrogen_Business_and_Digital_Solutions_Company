@@ -1,5 +1,6 @@
 /* Company content and inquiry additions */
-.hyd-section {scroll-margin-top:var(--header); color:#edf5ff; background:#071324; border-bottom:1px solid #233955}
+.hyd-section {scroll-margin-top:var(--header); color:#edf5ff; background-color:#071324; border-bottom:1px solid #233955}
+.hyd-section.hyd-gradient-stage {background-color:#050810}
 .hyd-section.hyd-tint {background:radial-gradient(ellipse at 76% 5%,#10366a 0,transparent 60%),#061225}
 .hyd-wrap {padding-block:clamp(52px,6.5vw,94px)}
 .hyd-title {max-width:740px;margin:0 0 26px}
