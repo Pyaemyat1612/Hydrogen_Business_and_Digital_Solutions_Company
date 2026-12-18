@@ -45,13 +45,81 @@
 }
 #about .sonic-field::before,footer .sonic-field::before{background:radial-gradient(ellipse closest-side,#0a7fff63,#0e56df2b 45%,transparent)}
 #about .sonic-field::after,footer .sonic-field::after{top:-12%;left:-22%}
-.motion-switch{
+/* Keep every section's light contained behind its own text, including when an accordion expands. */
+.divisions,#solutions,#faq,.catalog-body,.panel .inside {
+  position:relative;
+  isolation:isolate;
+}
+.divisions{background:linear-gradient(115deg,#070f20,#091934 56%,#070f1e)}
+.divisions .sonic-field canvas{opacity:.62;mask-image:linear-gradient(180deg,transparent 45%,#000 100%)}
+.divisions .sonic-field::before{width:44%;height:210%;top:-31%;animation-duration:6s}
+.divisions .sonic-field::after{width:74%;top:-48%;left:-13%;animation-duration:7s}
+#solutions{background:linear-gradient(155deg,#050d1b,#081835 65%,#061122)}
+#solutions .sonic-field canvas{
+  mask-image:linear-gradient(to bottom,#000 3%,#0004 19%,#0008 28%,black 48%,#0004 83%,black 94%);
+}
+#solutions .sonic-field::before{top:-44%;right:10%;height:138%;width:85%;animation-duration:8s}
+#solutions .sonic-field::after{top:10%;width:86%;height:125%;animation-duration:6s}
+#solutions .section-top p,.questions p{color:#d0def2}
+#about .sonic-field canvas{
+  mask-image:linear-gradient(90deg,#0009 0%,#0003 17%,#0004 37%,black 45%,#0003 53%,#0003 84%,#0008);
+}
+#about .sonic-field::before{animation-duration:7s}
+#faq{background:linear-gradient(102deg,#05132b,#050b16 60%,#050c1a)}
+#faq .sonic-field canvas{mask-image:linear-gradient(180deg,transparent 22%,#0003 40%,#000d 55%,black 78%,#0005 100%)}
+#faq .sonic-field::after{left:-18%;top:20%;width:70%;height:141%;animation-duration:7s}
+#faq .sonic-field::before{right:-23%;opacity:.5}
+#faq .questions details{border-color:#94cfff3b}
+footer .sonic-field canvas{mask-image:linear-gradient(79deg,#0002,#0003 35%,black 66%,#000d)}
+footer .sonic-field::before{animation-duration:6s}
+#catalog{padding-bottom:0}
+.catalog-body{padding:52px 0 100px;background:#050b17}
+.catalog-grid{margin-top:0}
+.directory-light{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:clip}
+.directory-light .sonic-field{
+  position:sticky;
+  inset:auto;
+  top:var(--header);
+  height:min(100%,calc(100vh - var(--header)));
+  height:min(100%,calc(100dvh - var(--header)));
+}
+.directory-light canvas{mask-image:linear-gradient(90deg,transparent 37%,#0002 65%,#0005 84%,#000a 100%)}
+.directory-light .sonic-field::before{width:57%;right:-26%;top:-32%;animation-duration:7s}
+.directory-light .sonic-field::after{width:48%;left:-23%;top:4%;height:112%}
+.panel .sonic-field canvas{opacity:.3}
+.panel .sonic-field::before{animation-duration:7s;right:-21%}
+.panel .sonic-field::after{animation-duration:6s;top:-45%;left:-26%}
+.panel .close{z-index:3}
+/* A soft moving reflection across the fixed navigation and its mobile menu. */
+#header,#nav.open{isolation:isolate}
+#header::before,#nav.open::before{
+  content:"";
+  pointer-events:none;
   position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(ellipse 50% 150% at 50% 0%,#1e90ff30,transparent) 0% 0/175% 100% no-repeat;
+  animation:nav-glow 8s ease-in-out infinite alternate paused;
+}
+#header::after{
+  content:"";position:absolute;inset:auto 0 0;height:1px;
+  pointer-events:none;
+  background:linear-gradient(100deg,transparent 37%,#2ba5ff35 46%,#9ddfff99 50%,#2ba5ff35 54%,transparent 63%) 0 0/300% 100% no-repeat;
+  animation:nav-glow 7s ease-in-out infinite alternate paused;
+}
+@keyframes nav-glow{to{background-position:100% 0}}
+.background-active #header::before,.background-active #header::after,.background-active #nav.open::before{animation-play-state:running}
+#reel .reel-scene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 37% 85% at 50% 65%,#2594ff52,transparent) 0% 0/210% 100% no-repeat;
+  animation:nav-glow 6s ease-in-out infinite alternate paused;
+}
+.background-enabled #reel[open]:has(.reel-toggle[aria-label="Pause overview"]) .reel-scene::after{animation-play-state:running}
+.motion-switch{
   display:grid;
   place-items:center;
   z-index:2;
-  right:clamp(18px,2.45vw,44px);
-  bottom:clamp(17px,2.1vw,40px);
+  flex-shrink:0;
   width:42px;
   height:42px;
   background:#05132880;
@@ -63,7 +131,14 @@
 .motion-switch svg{width:18px;height:18px;fill:currentColor}
 .motion-switch[data-playing="false"] .pause-icon,
 .motion-switch[data-playing="true"] .resume-icon{display:none}
-footer .motion-switch{position:static;flex-shrink:0}
+.panel .motion-switch{position:absolute;right:68px;top:16px;background:#081529ed}
+@media(max-width:850px){
+  .catalog-body{padding-top:28px}
+  .divisions .sonic-field canvas{mask-image:linear-gradient(180deg,transparent 32%,#000c 50%,transparent 68%)}
+  #about .sonic-field canvas{mask-image:linear-gradient(90deg,#000a,#0003 19%,#0002 77%,#000b)}
+  #faq .sonic-field canvas{mask-image:linear-gradient(180deg,#0002 63%,#0003 88%,black)}
+  #faq .wrap{padding-bottom:clamp(100px,15vw,145px)}
+}
 @media(max-width:720px){
   #home .sonic-field canvas{
     mask-image:radial-gradient(ellipse 52% 30% at 50% 74%,#0002 30%,black 94%),
@@ -71,11 +146,20 @@ footer .motion-switch{position:static;flex-shrink:0}
   }
   .catalog-top .sonic-field canvas{mask-image:linear-gradient(180deg,transparent 8%,#0005 59%,black 98%)}
   .sonic-field::before{width:135%;height:86%;top:42%;right:-29%}
-  .motion-switch{right:12px;bottom:12px;width:38px;height:38px}
+  .motion-switch{width:38px;height:38px}
   .catalog-top{padding-bottom:60px}
-  #about .motion-switch{bottom:10px}
-  footer .motion-switch{position:absolute;top:50px;right:5.5%}
+  .divisions .sonic-field::before{width:114%;height:104%;top:12%}
+  #solutions .sonic-field canvas{mask-image:linear-gradient(180deg,black,#0004 10%,black 19%,#0006 86%,black 97%)}
+  #solutions .sonic-field::before{top:0;right:-67%;height:67%;width:175%}
+  #solutions .sonic-field::after{top:52%;width:165%;left:-45%;height:68%}
+  .directory-light .sonic-field::before{width:118%;top:-27%;right:-58%}
+  .directory-light .sonic-field::after{width:104%;left:-63%;top:15%}
+  footer .sonic-field canvas{mask-image:linear-gradient(90deg,#0002,#0003 40%,#000b)}
+  .panel .motion-switch{top:18px;right:66px}
+}
+@media(max-width:345px){
+  .navtools .talk{padding-inline:.7em;gap:4px}
 }
 @media(forced-colors:active){
-  .sonic-field,.motion-switch{display:none}
+  .sonic-field,.motion-switch,#header::before,#header::after,#nav.open::before,#reel .reel-scene::after{display:none}
 }

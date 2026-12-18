@@ -3,36 +3,41 @@
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const highContrast = matchMedia('(forced-colors: active)');
   const { sin, cos, PI } = Math;
-  const preferenceKey = 'hydrogen-background-motion';
   const surfaces = [];
-  let chosen = null, frame = 0, lastTime = 0, time = 0, obscured = false;
-  try {
-    const saved = localStorage.getItem(preferenceKey);
-    if (saved === 'pause' || (saved === 'play' && !motionPreference.matches)) chosen = saved;
-  } catch {}
+  const example = document.querySelector('#example');
+  const exampleControl = document.createElement('button');
+  let exampleMotion = null;
+  let frame = 0, lastTime = 0, time = 0;
 
-  const enabled = () => !highContrast.matches && (chosen === null ? !motionPreference.matches : chosen === 'play');
-  const visible = () => !document.hidden && !obscured;
   function animate(now) {
     frame = 0;
     if (now - lastTime >= 1000 / 32) {
       if (lastTime) time += Math.min(75,now - lastTime) / 1000;
       lastTime = now;
-      for (const s of surfaces) if (s.visible && s.ctx) draw(s);
+      for (const s of surfaces) if (s.active && s.ctx) draw(s);
     }
     frame = requestAnimationFrame(animate);
   }
 
   function sync() {
-    const playing = enabled(), run = playing && visible();
+    const dialog = document.querySelector('dialog[open]');
+    // A paused example must never stop the project brief or page.
+    if (dialog !== example) exampleMotion = null;
+    const playing = !highContrast.matches && (exampleMotion ?? !motionPreference.matches);
+    const run = playing && !document.hidden;
+    document.documentElement.classList.toggle('background-active',run && !dialog);
+    document.documentElement.classList.toggle('background-enabled',playing);
+    if (dialog === example) {
+      const label = (playing ? 'Pause' : 'Play') + ' background animation';
+      exampleControl.title = label;
+      exampleControl.setAttribute('aria-label',label);
+      exampleControl.dataset.playing = String(playing);
+    }
     let render = false;
     for (const s of surfaces) {
-      const label = (playing ? 'Pause' : 'Play') + ' background animation';
-      s.button.title = label;
-      s.button.setAttribute('aria-label',label);
-      s.button.dataset.playing = String(playing);
-      s.layer.classList.toggle('is-moving',s.visible && run);
-      if (s.visible && s.ctx) render = true;
+      s.active = run && s.visible && dialog === s.dialog;
+      s.layer.classList.toggle('is-moving',s.active);
+      if (s.active && s.ctx) render = true;
     }
     if (run && render) {
       if (!frame) frame = requestAnimationFrame(animate);
@@ -41,17 +46,34 @@
       frame = lastTime = 0;
     }
   }
-  function toggle() {
-    chosen = enabled() ? 'pause' : 'play';
-    try { localStorage.setItem(preferenceKey,chosen); } catch {}
-    sync();
-  }
-
   // Curve the wave around the space occupied by the headline and product art.
   // Each strand travels on a slightly different path through the same field.
   function wave(s,x,f,t) {
     const u = f - .5;
     const cycle = 2*PI*x;
+    // Each section reserves space for its text, using the margins and gutters for motion.
+    if(s.shape === 'divisions'){
+      return (s.stacked ? .50 : .92) + (s.stacked ? .055 : .145) *
+        (.58*sin(cycle*1.45 + t*.85 + f) + .58*u*cos(cycle*3.3 - t*.53) + .36*sin(cycle*2.6-t*.6+f*2));
+    }
+    if(s.shape === 'solutions'){
+      const arc = .07*sin(cycle*1.35 + t*.56 + f*1.45) + .04*cos(cycle*2.6-t*.69) +
+        u*(.18*sin(cycle*.82 + t*.53)+.08*cos(cycle*2.55-t*.71));
+      if(s.tail) return .946 + arc*(s.narrow ? .30 : .53);
+      return s.narrow ? .118 + arc*.55 : .177 + .11*cos(cycle*1.56 - 1.2) + arc;
+    }
+    if(s.shape === 'about'){
+      const drift=.09*sin(cycle*1.18 + t*.51 + f*1.34) + u*(.23*cos(cycle*1.25 + t*.58) + .12) + .024*sin(cycle*3-t*.68);
+      return s.stacked ? .48 + .23*sin(x*4.7+t*.34) + drift : .98 - .92*x + drift;
+    }
+    if(s.shape === 'footer' || s.shape === 'example' || s.shape === 'brief'){
+      const flow=.115*sin(cycle*1.25 + t*.54 + f*1.25) + .052*cos(cycle*2.15 - t*.76) + u*.27*cos(cycle*1.4+t*.57);
+      if(s.dialog) return (s.shape==='brief' ? .103 : .905) + flow*.49;
+      return (s.narrow ? .74 : .87) - .47*x + flow;
+    }
+    if(s.shape === 'faq'){
+      return .896 + .05*cos(cycle*.8+t*.55) + .045*sin(cycle*1.1-t*.73 + f*1.15) + u*.16*cos(cycle*1.4+t*.7);
+    }
     if (s.banner) {
       const field = .83 - .30*x + .14*sin(cycle*1.33 + t*.56 - 1.8) +
         .093*cos(cycle*1.89 - t*.5 + .85) +
@@ -84,30 +106,82 @@
     if (s.w === w && s.h === h && s.ratio === devicePixelRatio) return;
     s.w=w; s.h=h; s.ratio=devicePixelRatio;
     s.narrow = innerWidth <= 720;
-    if (!s.banner && !s.narrow) {
+    s.stacked = innerWidth <= 850;
+    if (s.shape === 'hero' && !s.narrow) {
       const actions = document.getElementById('play-reel').getBoundingClientRect();
       const field = s.layer.getBoundingClientRect();
       s.safeX = (actions.right-field.left)/w;
       s.safeY = (actions.bottom-field.top+28)/h;
     }
-    const ratio = Math.min(s.ratio,1.65,Math.sqrt(2300000/(w*h)));
+    const ratio = Math.min(s.ratio,1.65,Math.sqrt((s.shape==='hero' ? 2300000 : 1300000)/(w*h)));
     const ctx=s.ctx;
     ctx.canvas.width=Math.floor(w*ratio);
     ctx.canvas.height=Math.floor(h*ratio);
     ctx.setTransform(ratio,0,0,ratio,0,0);
     s.steps = Math.max(64,Math.min(212,Math.ceil(w / 7)));
-    s.strands = s.narrow ? 20 : 30;
+    s.strands = s.shape==='hero' || s.banner ? (s.narrow ? 20 : 30) : (s.narrow ? 13 : 21);
     s.paint = ctx.createLinearGradient(0,0,w,0);
     for(const [x,color] of [[0,'#8addff'],[.26,'#399fff'],[.46,'#5de0ff'],[.6,'#007dff'],[.82,'#459bff'],[1,'#84eaff']]) s.paint.addColorStop(x,color);
     draw(s);
   }
 
+  // Project a rotating set of inclined rings into the open side of a section.
+  function rings(s,t) {
+    const {ctx,w,h}=s, directory=s.shape==='directory';
+    const r=directory ? Math.min(w*.57,h*.92) : Math.min(w*.21,h*.44);
+    const cx=directory ? 1.16*w : .20*w;
+    const cy=directory ? .54*h : Math.min(.86*h, .64*h+42);
+    ctx.save();
+    ctx.translate(cx,cy);
+    const count=directory ? 27 : 32;
+    for(let i=0;i<count;i++){
+      const f=i/(count-1);
+      const tilt=f*1.96 - .86 + .30*sin(t*.47 + f*2.1);
+      const radius=r*(.88+.105*cos(t*.48+f*3.5));
+      const minor=radius*(.46 + .28*sin(f*2.5 + t*.46));
+      ctx.save();
+      ctx.rotate(tilt);
+      ctx.lineWidth=directory ? 1 : 1.15;
+      ctx.beginPath();
+      ctx.ellipse(0,0,radius,minor,0,0,2*PI);
+      ctx.strokeStyle=i%5===0?'#69dfff':'#228dff';
+      ctx.globalAlpha=.19+.137*sin(t*.77-f*7);
+      ctx.stroke();
+      if(i%3===0){
+        const angle=t*(.35+f*.31)+i*1.73;
+        const x=radius*cos(angle),y=minor*sin(angle);
+        ctx.globalAlpha=.75;
+        ctx.drawImage(s.glow,x-10,y-10,20,20);
+        ctx.beginPath();
+        ctx.arc(x,y,1.25,0,PI*2);
+        ctx.fillStyle='#adebff';
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function draw(s) {
     if (!s.w || !s.h) return;
+    const t = time + s.phase;
+    const ctx=s.ctx;
+    ctx.clearRect(0,0,s.w,s.h);
+    ctx.globalCompositeOperation='lighter';
+    if ((s.shape==='faq' && !s.stacked) || s.shape==='directory') {
+      rings(s,t);
+      return;
+    }
+    s.tail=false;
+    strands(s,t);
+    if(s.shape==='solutions'){
+      s.tail=true;
+      strands(s,t+4.7);
+    }
+  }
+  function strands(s,t) {
+    if (!s.w || !s.h) return;
     const {ctx,w,h,steps,strands} = s;
-    const t = time + (s.banner ? 2.2 : 0);
-    ctx.clearRect(0,0,w,h);
-    ctx.globalCompositeOperation = 'lighter';
     ctx.strokeStyle = s.paint;
     ctx.lineWidth = s.narrow ? .75 : .9;
     for(let row=0; row<strands; row++){
@@ -164,47 +238,59 @@
     sync();
   });
   const resize = new ResizeObserver(entries=>{
-    for(const entry of entries) size(surfaces.find(s=>s.layer===entry.target));
+    for(const entry of entries) {
+      const s=surfaces.find(s=>s.layer===entry.target);
+      if(s.visible) size(s);
+    }
   });
-  for(const selector of ['#home','.catalog-top','#about','footer']) {
+  exampleControl.type='button';
+  exampleControl.className='motion-switch';
+  exampleControl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><g class="pause-icon"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></g><path class="resume-icon" d="M6 5a1 1 0 0 1 1.6-.85l12 7a1 1 0 0 1 0 1.7l-12 7A1 1 0 0 1 6 19z"/></svg>';
+  exampleControl.addEventListener('click',()=>{
+    exampleMotion = exampleControl.dataset.playing !== 'true';
+    sync();
+  });
+  example.querySelector('.close').after(exampleControl);
+  const fields = [
+    ['#home','hero',0], ['.divisions','divisions',1.9],
+    ['#solutions','solutions',4.1], ['#about','about',6.4], ['#faq','faq',2.5],
+    ['.catalog-top','banner',2.2], ['.catalog-body','directory',7.3],
+    ['footer','footer',8.5], ['#example .inside','example',1.5], ['#brief .inside','brief',5.3]
+  ];
+  for(const [selector,shape,phase] of fields) {
     const section=document.querySelector(selector);
     const layer=document.createElement('div');
     layer.className='sonic-field';
     layer.setAttribute('aria-hidden','true');
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='motion-switch';
-    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><g class="pause-icon"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></g><path class="resume-icon" d="M6 5a1 1 0 0 1 1.6-.85l12 7a1 1 0 0 1 0 1.7l-12 7A1 1 0 0 1 6 19z"/></svg>';
-    button.addEventListener('click',toggle);
-    section.prepend(layer);
-    (section.querySelector('.base') || section).append(button);
-    const s={layer,button,banner:selector==='.catalog-top',visible:false,glow};
+    if(shape==='directory'){
+      // Constrain the scene to the viewport even when all 317 services are expanded.
+      const holder=document.createElement('div');
+      holder.className='directory-light';
+      holder.append(layer);
+      section.prepend(holder);
+    } else section.prepend(layer);
+    const s={layer,shape,phase,dialog:section.closest('dialog'),banner:shape==='banner',visible:false,glow};
     surfaces.push(s);
-    if(gc && (s.banner || selector==='#home')){
+    if(gc){
       const canvas=document.createElement('canvas');
       s.ctx=canvas.getContext('2d');
       layer.append(canvas);
       resize.observe(layer);
-      size(s);
     }
     observer.observe(layer);
   }
   document.fonts.ready.then(()=>{
     for(const s of surfaces) {
-      if(s.ctx) {s.ratio = 0; size(s);}
+      if(s.ctx) {s.ratio = 0; if(s.visible) size(s);}
     }
   });
   motionPreference.addEventListener('change',()=>{
-    chosen=null;
-    try {localStorage.removeItem(preferenceKey);} catch {}
+    exampleMotion=null;
     sync();
   });
   highContrast.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
-  const dialogs = new MutationObserver(()=>{
-    obscured=!!document.querySelector('dialog[open]');
-    sync();
-  });
+  const dialogs = new MutationObserver(sync);
   document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
   sync();
 })();
