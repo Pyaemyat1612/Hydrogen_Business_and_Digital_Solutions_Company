@@ -4,7 +4,15 @@
   const inner = catalog.querySelector('.container');
   const masthead = inner.querySelector('.catalog-header');
   const top = document.createElement('div');
-  top.className = 'catalog-top hydrogen-gradient--aurora-bloom';
+  top.className = 'catalog-top hydrogen-gradient--midnight-sonic';
+  const art = document.createElement('img');
+  art.className = 'catalog-sonic-art';
+  art.src = '../assets/sonic.webp';
+  art.alt = '';
+  art.width = 1312;
+  art.height = 1199;
+  art.setAttribute('aria-hidden', 'true');
+  top.append(art);
   const wrap = document.createElement('div');
   wrap.className = 'container';
   masthead.before(top);

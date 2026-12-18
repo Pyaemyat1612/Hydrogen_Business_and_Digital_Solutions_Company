@@ -108,7 +108,8 @@
     s.narrow = innerWidth <= 720;
     s.stacked = innerWidth <= 850;
     if (s.shape === 'hero' && !s.narrow) {
-      const actions = document.getElementById('play-reel').getBoundingClientRect();
+      const guard = s.layer.parentElement.querySelector('#play-reel,[data-back-home]');
+      const actions = (guard || s.layer.parentElement).getBoundingClientRect();
       const field = s.layer.getBoundingClientRect();
       s.safeX = (actions.right-field.left)/w;
       s.safeY = (actions.bottom-field.top+28)/h;
@@ -254,16 +255,16 @@
   const fields = [
     ['#home','hero',0], ['.divisions','divisions',1.9],
     ['#solutions','solutions',4.1], ['#about','about',6.4], ['#faq','faq',2.5],
-    ['.catalog-top','banner',2.2], ['.catalog-body','directory',7.3],
+    ['.catalog-top','hero',0], ['.catalog-body','solutions',4.1,true],
     ['body:not(:has(main.catalog)) footer','footer',8.5], ['#example .inside','example',1.5], ['#brief .inside','brief',5.3]
   ];
-  for(const [selector,shape,phase] of fields) {
+  for(const [selector,shape,phase,sticky] of fields) {
     const section=document.querySelector(selector);
     if (!section) continue;
     const layer=document.createElement('div');
     layer.className='sonic-field';
     layer.setAttribute('aria-hidden','true');
-    if(shape==='directory'){
+    if(sticky || shape==='directory'){
       // Constrain the scene to the viewport even when all 317 services are expanded.
       const holder=document.createElement('div');
       holder.className='directory-light';

@@ -9,13 +9,10 @@
   contain:strict;
 }
 .sonic-field canvas { display:block; width:100%; height:100% }
-#home .sonic-field canvas {
+:is(#home,.catalog-top) .sonic-field canvas {
   mask-image:radial-gradient(ellipse 28% 53% at 74% 55%,#0001 25%,#0006 62%,black 97%),
     linear-gradient(152deg,#0002 14%,#0003 40%,black 62%);
   mask-composite:intersect;
-}
-.catalog-top .sonic-field canvas {
-  mask-image:linear-gradient(98deg,transparent 21%,#0005 42%,black 66%);
 }
 .sonic-field::before,.sonic-field::after {
   content:"";
@@ -54,12 +51,12 @@
 .divisions .sonic-field canvas{opacity:.62;mask-image:linear-gradient(180deg,transparent 45%,#000 100%)}
 .divisions .sonic-field::before{width:44%;height:210%;top:-31%;animation-duration:6s}
 .divisions .sonic-field::after{width:74%;top:-48%;left:-13%;animation-duration:7s}
-#solutions{background:linear-gradient(155deg,#050d1b,#081835 65%,#061122)}
-#solutions .sonic-field canvas{
+:is(#solutions,main.catalog .catalog-body){background:linear-gradient(155deg,#050d1b,#081835 65%,#061122)}
+:is(#solutions,main.catalog .catalog-body) .sonic-field canvas{
   mask-image:linear-gradient(to bottom,#000 3%,#0004 19%,#0008 28%,black 48%,#0004 83%,black 94%);
 }
-#solutions .sonic-field::before{top:-44%;right:10%;height:138%;width:85%;animation-duration:8s}
-#solutions .sonic-field::after{top:10%;width:86%;height:125%;animation-duration:6s}
+:is(#solutions,main.catalog .catalog-body) .sonic-field::before{top:-44%;right:10%;height:138%;width:85%;animation-duration:8s}
+:is(#solutions,main.catalog .catalog-body) .sonic-field::after{top:10%;width:86%;height:125%;animation-duration:6s}
 #solutions .section-top p,.questions p{color:#d0def2}
 #about .sonic-field canvas{
   mask-image:linear-gradient(90deg,#0009 0%,#0003 17%,#0004 37%,black 45%,#0003 53%,#0003 84%,#0008);
@@ -73,7 +70,7 @@
 footer .sonic-field canvas{mask-image:linear-gradient(79deg,#0002,#0003 35%,black 66%,#000d)}
 footer .sonic-field::before{animation-duration:6s}
 #catalog{padding-bottom:0}
-.catalog-body{padding:52px 0 100px;background:#050b17}
+.catalog-body{padding:52px 0 100px}
 .catalog-grid{margin-top:0}
 .directory-light{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:clip}
 .directory-light .sonic-field{
@@ -83,9 +80,6 @@ footer .sonic-field::before{animation-duration:6s}
   height:min(100%,calc(100vh - var(--header)));
   height:min(100%,calc(100dvh - var(--header)));
 }
-.directory-light canvas{mask-image:linear-gradient(90deg,transparent 37%,#0002 65%,#0005 84%,#000a 100%)}
-.directory-light .sonic-field::before{width:57%;right:-26%;top:-32%;animation-duration:7s}
-.directory-light .sonic-field::after{width:48%;left:-23%;top:4%;height:112%}
 .panel .sonic-field canvas{opacity:.3}
 .panel .sonic-field::before{animation-duration:7s;right:-21%}
 .panel .sonic-field::after{animation-duration:6s;top:-45%;left:-26%}
@@ -140,18 +134,17 @@ footer .sonic-field::before{animation-duration:6s}
   #faq .wrap{padding-bottom:clamp(100px,15vw,145px)}
 }
 @media(max-width:720px){
-  #home .sonic-field canvas{
+  :is(#home,.catalog-top) .sonic-field canvas{
     mask-image:radial-gradient(ellipse 52% 30% at 50% 74%,#0002 30%,black 94%),
       linear-gradient(to bottom,transparent 25%,#0004 48%,black 63%);
   }
-  .catalog-top .sonic-field canvas{mask-image:linear-gradient(180deg,transparent 8%,#0005 59%,black 98%)}
   .sonic-field::before{width:135%;height:86%;top:42%;right:-29%}
   .motion-switch{width:38px;height:38px}
   .catalog-top{padding-bottom:60px}
   .divisions .sonic-field::before{width:114%;height:104%;top:12%}
-  #solutions .sonic-field canvas{mask-image:linear-gradient(180deg,black,#0004 10%,black 19%,#0006 86%,black 97%)}
-  #solutions .sonic-field::before{top:0;right:-67%;height:67%;width:175%}
-  #solutions .sonic-field::after{top:52%;width:165%;left:-45%;height:68%}
+  :is(#solutions,main.catalog .catalog-body) .sonic-field canvas{mask-image:linear-gradient(180deg,black,#0004 10%,black 19%,#0006 86%,black 97%)}
+  :is(#solutions,main.catalog .catalog-body) .sonic-field::before{top:0;right:-67%;height:67%;width:175%}
+  :is(#solutions,main.catalog .catalog-body) .sonic-field::after{top:52%;width:165%;left:-45%;height:68%}
   .directory-light .sonic-field::before{width:118%;top:-27%;right:-58%}
   .directory-light .sonic-field::after{width:104%;left:-63%;top:15%}
   footer .sonic-field canvas{mask-image:linear-gradient(90deg,#0002,#0003 40%,#000b)}
