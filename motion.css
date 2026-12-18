@@ -257,10 +257,10 @@ footer .sonic-field::before{animation-duration:6s}
 }
 @media (forced-colors:active) { .hyd-neon-edge {display:none} }
 
-/* The original icon stays faint as a guide; one neon pen draws each stroke in order. */
+/* Only the live trace is visible while drawing; the original is the static fallback. */
 .division-icon-trace {opacity:0;visibility:hidden;pointer-events:none}
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  .division-grid.is-tracing-icons .has-neon-trace > use {opacity:.33}
+  .division-grid.is-tracing-icons .has-neon-trace > use {opacity:0}
   .division-grid.is-tracing-icons .division-icon-trace {
     opacity:1;visibility:visible;
     stroke:#8bd6ff;
@@ -269,11 +269,6 @@ footer .sonic-field::before{animation-duration:6s}
   .division-grid.is-tracing-icons .division-icon-trace > * {
     stroke-dasharray:1;
     stroke-dashoffset:1;
-    animation:division-neon-draw var(--ink-duration,.72s) linear var(--ink-delay,0s) both;
-  }
-  .division-grid :is(a:hover,a:focus-visible) .division-icon-trace > * {
-    animation:none;
-    stroke-dashoffset:0;
+    opacity:0;
   }
 }
-@keyframes division-neon-draw {to {stroke-dashoffset:0}}

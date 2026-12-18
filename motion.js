@@ -316,11 +316,16 @@
     host.append(light);
     cardObserver.observe(card);
   }
-  // Draw the existing six division icons in reading order, then leave them visible.
+  // One shared loop connects the six icons. No hover or touch pause.
   const iconGrid = document.querySelector('.division-grid');
-  if (iconGrid) {
+  if (iconGrid && typeof Element.prototype.animate === 'function') {
     const icons = [...iconGrid.querySelectorAll('a > svg')];
     const ns = 'http://www.w3.org/2000/svg';
+    const strokesToPlay = [];
+    const iconDrawMs = 720, staggerMs = 730, gapMs = 2000;
+    const cycleMs = (icons.length-1)*staggerMs + iconDrawMs + gapMs;
+    let iconAnimations = [];
+    let iconsInView = false;
     for (const [index,icon] of icons.entries()) {
       const ref = icon.querySelector('use')?.getAttribute('href');
       const symbol = ref?.startsWith('#') ? document.getElementById(ref.slice(1)) : null;
@@ -339,18 +344,47 @@
       let before = 0;
       for (const [i,stroke] of strokes.entries()) {
         stroke.setAttribute('pathLength','1');
-        stroke.style.setProperty('--ink-duration', `${.72 * lengths[i] / total}s`);
-        stroke.style.setProperty('--ink-delay', `${index * .73 + .72 * before / total}s`);
+        const start = index*staggerMs + iconDrawMs*before/total;
         before += lengths[i];
+        const finish = index*staggerMs + iconDrawMs*before/total;
+        strokesToPlay.push({stroke,start,finish});
       }
       icon.classList.add('has-neon-trace');
     }
-    const iconObserver = new IntersectionObserver(entries=>{
-      for (const entry of entries) {
-        iconGrid.classList.toggle('is-tracing-icons',entry.isIntersecting);
+    function syncIconLoop() {
+      const active = iconsInView && !motionPreference.matches && !highContrast.matches && !document.hidden;
+      if (!active) {
+        for (const animation of iconAnimations) animation.cancel();
+        iconAnimations = [];
+        iconGrid.classList.remove('is-tracing-icons');
+        return;
       }
+      if (iconAnimations.length || !strokesToPlay.length) return;
+      const sharedStart = document.timeline.currentTime;
+      for (const {stroke,start,finish} of strokesToPlay) {
+        const startAt = start/cycleMs, finishAt = finish/cycleMs;
+        const fadeInAt = (start+Math.min(10,(finish-start)/4))/cycleMs;
+        const frames = [
+          {offset:0,strokeDashoffset:'1',opacity:0},
+          {offset:startAt,strokeDashoffset:'1',opacity:0},
+          {offset:fadeInAt,strokeDashoffset:String(1-(fadeInAt-startAt)/(finishAt-startAt)),opacity:1},
+          {offset:finishAt,strokeDashoffset:'0',opacity:1},
+          {offset:1,strokeDashoffset:'0',opacity:1}
+        ];
+        const animation = stroke.animate(frames,{duration:cycleMs,iterations:Infinity,easing:'linear'});
+        if (sharedStart!==null) animation.startTime = sharedStart;
+        iconAnimations.push(animation);
+      }
+      iconGrid.classList.add('is-tracing-icons');
+    }
+    const iconObserver = new IntersectionObserver(entries=>{
+      iconsInView = entries[0].isIntersecting;
+      syncIconLoop();
     },{threshold:.23});
     iconObserver.observe(iconGrid);
+    motionPreference.addEventListener('change',syncIconLoop);
+    highContrast.addEventListener('change',syncIconLoop);
+    document.addEventListener('visibilitychange',syncIconLoop);
   }
   const dialogs = new MutationObserver(sync);
   document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
