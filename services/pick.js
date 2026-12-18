@@ -7,10 +7,10 @@
   top.className = 'catalog-top hydrogen-gradient--midnight-sonic';
   const art = document.createElement('img');
   art.className = 'catalog-sonic-art';
-  art.src = '../assets/sonic.webp';
+  art.src = '../assets/hydrogen-glass.webp';
   art.alt = '';
-  art.width = 1312;
-  art.height = 1199;
+  art.width = 1254;
+  art.height = 1254;
   art.setAttribute('aria-hidden', 'true');
   top.append(art);
   const wrap = document.createElement('div');

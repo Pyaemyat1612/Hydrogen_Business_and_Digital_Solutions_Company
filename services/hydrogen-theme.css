@@ -41,7 +41,7 @@ main.catalog .catalog-sonic-art {
   right: max(0%, calc((100vw - 1450px) / 2));
   top: 49%;
   transform: translateY(-50%);
-  mix-blend-mode: screen;
+  filter: drop-shadow(0 12px 22px #004dff45);
   pointer-events: none;
 }
 main.catalog .catalog-top .stats-grid { max-width: min(100%, 720px); }

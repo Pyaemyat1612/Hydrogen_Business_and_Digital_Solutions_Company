@@ -22,7 +22,7 @@ img,svg{display:block}
 .navrow,.navtools,.logo,#nav,.button,.square,.hero-buttons,#play-reel,.play-circle,.contact,.base,.contact-details,.ex-title,.section-top,.selected-head,.results-head,.filter-row{display:flex;align-items:center}
 .navrow{height:var(--header);justify-content:space-between}
 .logo{font-size:clamp(1.58rem,2.1vw,2rem);font-weight:795;letter-spacing:-.063em;line-height:1;gap:.3em}
-.logo img{width:1.33em;height:auto}
+.logo img{width:auto;height:1.34em}
 #nav{gap:clamp(24px,3vw,54px);margin-right:3%;font-size:clamp(1rem,1.14vw,1.15rem);font-weight:545}
 #nav a{padding:12px 0}
 #nav a:hover,#nav a[aria-current],.division-grid a:hover{color:var(--blue)}
@@ -59,7 +59,8 @@ h1,h2,h3{font-weight:650;letter-spacing:-.055em;line-height:1.07}
 #play-reel{font-weight:610;gap:.7em;white-space:nowrap;min-height:48px}
 .play-circle{width:2.38em;height:2.38em;border:1.4px solid #cfebffad;transition:border-color .2s,background .2s}
 #play-reel:hover .play-circle{border-color:white;background:#f6fbff;color:#051937}
-.art{position:absolute;width:49.4%;height:auto;right:-1.5%;top:49%;transform:translateY(-50%);mix-blend-mode:screen}
+.art{position:absolute;width:54%;height:91%;object-fit:contain;right:-2%;top:51.5%;transform:translateY(-50%);filter:drop-shadow(0 12px 22px #004dff45)}
+.hero::after{content:"";position:absolute;pointer-events:none;right:5%;bottom:2%;width:36%;height:7%;background:radial-gradient(ellipse closest-side,#208dff5c,#1057fc26 42%,transparent 100%);filter:blur(4px)}
 .divisions{background:#080f1e;border-block:1px solid var(--line)}
 .division-grid{display:grid;grid-template-columns:repeat(6,1fr);padding-block:clamp(33px,3.2vw,55px)}
 .division-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;line-height:1.28;font-size:clamp(1rem,1.2vw,1.25rem);font-weight:590;letter-spacing:-.023em;position:relative}
@@ -116,7 +117,6 @@ footer a:not(.logo):hover{text-decoration:underline;text-underline-offset:5px}
   #headline{font-size:5.86vw}
   .hero-buttons{gap:19px}
   .hero-buttons .button{padding:0 1.3em}
-  .art{width:48%;right:0}
   .hero{min-height:490px}
 }
 @media(max-width:850px){
@@ -149,7 +149,8 @@ footer a:not(.logo):hover{text-decoration:underline;text-underline-offset:5px}
   #headline{font-size:clamp(2.3rem,10.95vw,4.2rem);line-height:1.04;letter-spacing:-.063em}
   .hero-copy p{max-width:26em;font-size:1.0625rem;margin-top:20px;line-height:1.53}
   .hero-buttons{margin-top:24px;gap:18px;font-size:.9375rem}
-  .art{position:static;transform:none;align-self:center;width:min(89%,380px);margin-top:32px}
+  .art{position:static;transform:none;align-self:center;width:min(89%,380px);height:auto;margin-top:28px}
+  .hero::after{width:min(70%,270px);height:30px;right:46%;transform:translateX(50%);bottom:14px}
   .examples{grid-template-columns:1fr;gap:38px;margin-top:32px}
   .ex-title{font-size:1.4rem;margin-top:12px}
   .division-grid{width:96%;padding-block:30px}

@@ -58,7 +58,7 @@
     function mount() {
       dialog.innerHTML = `
         <div class="reel-shell">
-          <div class="reel-brand"><img src="assets/mark.svg" alt="" width="29" height="29">Hydrogen</div>
+          <div class="reel-brand"><img src="assets/hydrogen-mark.svg" alt="" width="21" height="29">Hydrogen</div>
           <button type="button" class="reel-close" aria-label="Close overview">${icon('close')}</button>
           <div class="reel-stage" aria-live="off">
             ${scenes.map(s => `
