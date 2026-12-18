@@ -1,0 +1,94 @@
+/* HYDROGEN / Dark Gradient Collection - all nine classes */
+/* Hydrogen | 01 Midnight Sonic
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--midnight-sonic {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 86% 155% at -6% 108%, #6ec1ff 0%, #1e90ff 17%, #196bb2 35%, #092e63 60%, rgba(5,15,37,0) 88%),
+    radial-gradient(ellipse 95% 120% at 14% -15%, #103d7b 0%, #071a3a 45%, transparent 76%),
+    linear-gradient(110deg, #081b3a 0%, #071021 58%, #04070e 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 02 Lower Bloom
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--lower-bloom {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 95% 65% at 74% 112%, #8bd4ff 0%, #1e90ff 27%, rgba(25,107,178,.85) 52%, transparent 100%),
+    radial-gradient(ellipse 130% 100% at 102% 95%, #0f509a 0%, #092654 45%, transparent 85%),
+    linear-gradient(160deg, #05070e 8%, #080f20 46%, #09254e 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 03 Horizon Arc
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--horizon-arc {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 73% 87% at 48% -10%, transparent 63%, rgba(30,144,255,.11) 77%, rgba(30,144,255,.50) 90%, rgba(110,193,255,.76) 97%, rgba(30,144,255,.49) 104%, rgba(20,86,165,.16) 119%, transparent 136%),
+    radial-gradient(ellipse 70% 46% at 50% 80%, #104d96 0%, #092b60 47%, transparent 100%),
+    linear-gradient(180deg, #05070e 0%, #081226 54%, #07152d 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 04 Orbital Arc
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--orbital-arc {
+  background-color: #050810;
+  background-image:
+    radial-gradient(circle at 123% 152%, transparent 57%, rgba(25,107,178,.08) 65%, rgba(30,144,255,.42) 72%, rgba(110,193,255,.82) 75%, rgba(30,144,255,.45) 79%, rgba(15,70,148,.13) 89%, transparent 100%),
+    radial-gradient(ellipse 93% 110% at 96% 113%, #0a326a 0%, #081e42 46%, transparent 87%),
+    linear-gradient(135deg, #04060b 8%, #070e1c 55%, #07172e 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 05 Upper Flare
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--upper-flare {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 105% 122% at 106% -7%, #99d8ff 0%, #38a5ff 20%, #1e90ff 32%, #0d468b 55%, rgba(6,18,40,0) 87%),
+    linear-gradient(55deg, #04070e 5%, #071124 56%, #0a2853 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 06 Edge Light
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--edge-light {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 53% 115% at -9% 27%, #a7dfff 0%, #6ec1ff 17%, #1e90ff 34%, #0f4d97 56%, rgba(8,27,60,0) 96%),
+    linear-gradient(90deg, #081d40 0%, #0a1530 29%, #080d19 58%, #080a12 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 07 Sonic Spectrum
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--sonic-spectrum {
+  background-color: #050810;
+  background-image:
+    linear-gradient(90deg, #060a12 0%, #091225 24%, #0a2454 46%, #124e9c 66%, #1e90ff 84%, #6ec1ff 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 08 Aurora Bloom
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--aurora-bloom {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 68% 69% at 100% 39%, #8bd4ff 0%, #1e90ff 27%, #1766c9 47%, rgba(11,55,123,.75) 72%, transparent 100%),
+    radial-gradient(ellipse 87% 86% at 80% 91%, #103e9a 0%, #09275f 44%, transparent 100%),
+    linear-gradient(110deg, #050a16 0%, #08152f 42%, #071b3b 100%);
+  background-repeat: no-repeat;
+}
+
+/* Hydrogen | 09 Corner Radiance
+   Primary: Sonic Blue #1E90FF | CSS-only, responsive, static */
+.hydrogen-gradient--corner-radiance {
+  background-color: #050810;
+  background-image:
+    radial-gradient(ellipse 86% 118% at 108% 112%, #b6e4ff 0%, #6ec1ff 18%, #1e90ff 35%, #1458a7 49%, #0a2a5a 65%, transparent 93%),
+    linear-gradient(135deg, #04060b 3%, #080d19 47%, #0a1a34 100%);
+  background-repeat: no-repeat;
+}

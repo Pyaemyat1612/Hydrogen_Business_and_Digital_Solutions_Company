@@ -1,0 +1,81 @@
+/* Ambient light and filaments stay below the original artwork and content. */
+.sonic-field {
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  overflow:hidden;
+  isolation:isolate;
+  contain:strict;
+}
+.sonic-field canvas { display:block; width:100%; height:100% }
+#home .sonic-field canvas {
+  mask-image:radial-gradient(ellipse 28% 53% at 74% 55%,#0001 25%,#0006 62%,black 97%),
+    linear-gradient(152deg,#0002 14%,#0003 40%,black 62%);
+  mask-composite:intersect;
+}
+.catalog-top .sonic-field canvas {
+  mask-image:linear-gradient(98deg,transparent 21%,#0005 42%,black 66%);
+}
+.sonic-field::before,.sonic-field::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  width:70%;
+  height:155%;
+  top:0;
+  right:-9%;
+  background:radial-gradient(ellipse closest-side,#127dff55, #0969f328 45%,transparent);
+  animation:sonic-glow 12s ease-in-out infinite alternate both;
+  animation-play-state:paused;
+}
+.sonic-field::after {
+  left:-32%;
+  top:14%;
+  background:radial-gradient(ellipse closest-side,#239dff47,#0a58ff21 48%,transparent);
+  animation-duration:9s;
+  animation-delay:-7s;
+  animation-direction:alternate-reverse;
+}
+.sonic-field.is-moving::before,.sonic-field.is-moving::after { animation-play-state:running }
+@keyframes sonic-glow {
+  0% {transform:translate3d(-15%,-22%,0) scale(.85);opacity:.55}
+  52% {transform:translate3d(8%,-8%,0) scale(1.12);opacity:1}
+  100% {transform:translate3d(11%,-35%,0) scale(.97);opacity:.75}
+}
+#about .sonic-field::before,footer .sonic-field::before{background:radial-gradient(ellipse closest-side,#0a7fff63,#0e56df2b 45%,transparent)}
+#about .sonic-field::after,footer .sonic-field::after{top:-12%;left:-22%}
+.motion-switch{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  z-index:2;
+  right:clamp(18px,2.45vw,44px);
+  bottom:clamp(17px,2.1vw,40px);
+  width:42px;
+  height:42px;
+  background:#05132880;
+  border:1px solid #b4d8fc54;
+  border-radius:50%;
+  color:#e0f3ff;
+}
+.motion-switch:hover,.motion-switch:focus-visible{background:#163961;border-color:#abdeff;color:white}
+.motion-switch svg{width:18px;height:18px;fill:currentColor}
+.motion-switch[data-playing="false"] .pause-icon,
+.motion-switch[data-playing="true"] .resume-icon{display:none}
+footer .motion-switch{position:static;flex-shrink:0}
+@media(max-width:720px){
+  #home .sonic-field canvas{
+    mask-image:radial-gradient(ellipse 52% 30% at 50% 74%,#0002 30%,black 94%),
+      linear-gradient(to bottom,transparent 25%,#0004 48%,black 63%);
+  }
+  .catalog-top .sonic-field canvas{mask-image:linear-gradient(180deg,transparent 8%,#0005 59%,black 98%)}
+  .sonic-field::before{width:135%;height:86%;top:42%;right:-29%}
+  .motion-switch{right:12px;bottom:12px;width:38px;height:38px}
+  .catalog-top{padding-bottom:60px}
+  #about .motion-switch{bottom:10px}
+  footer .motion-switch{position:absolute;top:50px;right:5.5%}
+}
+@media(forced-colors:active){
+  .sonic-field,.motion-switch{display:none}
+}
