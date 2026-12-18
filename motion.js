@@ -316,6 +316,42 @@
     host.append(light);
     cardObserver.observe(card);
   }
+  // Draw the existing six division icons in reading order, then leave them visible.
+  const iconGrid = document.querySelector('.division-grid');
+  if (iconGrid) {
+    const icons = [...iconGrid.querySelectorAll('a > svg')];
+    const ns = 'http://www.w3.org/2000/svg';
+    for (const [index,icon] of icons.entries()) {
+      const ref = icon.querySelector('use')?.getAttribute('href');
+      const symbol = ref?.startsWith('#') ? document.getElementById(ref.slice(1)) : null;
+      if (!symbol) continue;
+      icon.setAttribute('viewBox',symbol.getAttribute('viewBox') || '0 0 40 40');
+      const trace = document.createElementNS(ns,'g');
+      trace.setAttribute('class','division-icon-trace');
+      const strokes = [...symbol.children].map(shape=>shape.cloneNode(false));
+      trace.append(...strokes);
+      icon.append(trace);
+      const lengths = strokes.map(shape=>{
+        try { return Math.max(1,shape.getTotalLength()) || 1; }
+        catch { return 1; }
+      });
+      const total = lengths.reduce((sum,length)=>sum+length,0);
+      let before = 0;
+      for (const [i,stroke] of strokes.entries()) {
+        stroke.setAttribute('pathLength','1');
+        stroke.style.setProperty('--ink-duration', `${.72 * lengths[i] / total}s`);
+        stroke.style.setProperty('--ink-delay', `${index * .73 + .72 * before / total}s`);
+        before += lengths[i];
+      }
+      icon.classList.add('has-neon-trace');
+    }
+    const iconObserver = new IntersectionObserver(entries=>{
+      for (const entry of entries) {
+        iconGrid.classList.toggle('is-tracing-icons',entry.isIntersecting);
+      }
+    },{threshold:.23});
+    iconObserver.observe(iconGrid);
+  }
   const dialogs = new MutationObserver(sync);
   document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
   sync();
