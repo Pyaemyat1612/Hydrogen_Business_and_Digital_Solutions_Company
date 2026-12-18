@@ -411,7 +411,7 @@
         stroke.setAttribute('pathLength','1');
         letter.append(stroke);
         const light=stroke.cloneNode(false);
-        light.style.setProperty('--chase-phase',String(letterIndex * .12));
+        light.style.setProperty('--chase-phase',`${letterIndex * .12}px`);
         chase.append(light);
       }
       const fill=document.createElementNS(ns,'path');

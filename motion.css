@@ -317,7 +317,7 @@ footer .sonic-field::before{animation-duration:6s}
 @keyframes hyd-word-final {0%,87%{opacity:0}100%{opacity:1}}
 @keyframes hyd-word-overlay {0%,87%{opacity:1}100%{opacity:0}}
 @keyframes hyd-word-chase {
-  from{stroke-dashoffset:var(--chase-phase,0)}
-  to{stroke-dashoffset:calc(var(--chase-phase,0) - 1)}
+  from{stroke-dashoffset:var(--chase-phase,0px)}
+  to{stroke-dashoffset:calc(var(--chase-phase,0px) - 1px)}
 }
 @media (forced-colors:active) {.hydrogen-word {color:CanvasText}}
