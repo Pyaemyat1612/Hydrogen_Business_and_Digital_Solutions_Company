@@ -294,7 +294,28 @@
   });
   highContrast.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
-  // One shared observer, so folded and offscreen catalogue cards never animate.
+  // SVG strokes stay visible on mobile without compositing a CSS mask.
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const cardEdges = new WeakMap();
+  const sizeCardEdge = card => {
+    const light = cardEdges.get(card);
+    const width = light.clientWidth, height = light.clientHeight;
+    if (width < 8 || height < 8) return;
+    const radius = Number.parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0;
+    const inset = 2.5;
+    const w = width - inset*2, h = height - inset*2;
+    light.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    for (const rect of light.children) {
+      rect.setAttribute('x',inset);
+      rect.setAttribute('y',inset);
+      rect.setAttribute('width',w);
+      rect.setAttribute('height',h);
+      rect.setAttribute('rx',Math.max(0,Math.min((radius-inset),w/2,h/2)));
+    }
+  };
+  const edgeResize = new ResizeObserver(entries => {
+    for (const entry of entries) sizeCardEdge(entry.target);
+  });
   const cardObserver = new IntersectionObserver(entries => {
     for (const entry of entries) entry.target.classList.toggle('neon-in-view', entry.isIntersecting);
   });
@@ -308,12 +329,21 @@
     if (card.closest('[hidden]')) continue;
     const host = card.matches('details') ? card.querySelector(':scope > summary') : card;
     if (!host) continue;
-    const light = document.createElement('span');
-    light.className = 'hyd-neon-edge';
-    light.setAttribute('aria-hidden', 'true');
-    light.style.setProperty('--hyd-neon-delay', `-${(cardNumber++ % 7) * 1.3}s`);
+    const light = document.createElementNS(svgNS,'svg');
+    light.setAttribute('class','hyd-neon-edge');
+    light.setAttribute('aria-hidden','true');
+    light.setAttribute('focusable','false');
+    light.style.setProperty('--hyd-neon-delay', `-${(cardNumber++ % 7) * .85}s`);
+    for (const part of ['rim','halo','beam']) {
+      const rect = document.createElementNS(svgNS,'rect');
+      rect.setAttribute('class', 'hyd-neon-'+part);
+      rect.setAttribute('pathLength','100');
+      light.append(rect);
+    }
     card.classList.add('hyd-neon-card');
     host.append(light);
+    cardEdges.set(card,light);
+    edgeResize.observe(card);
     cardObserver.observe(card);
   }
   const dialogs = new MutationObserver(sync);
