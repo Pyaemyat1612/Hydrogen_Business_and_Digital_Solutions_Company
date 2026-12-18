@@ -254,7 +254,6 @@
   const fields = [
     ['#home','hero',0], ['.divisions','divisions',1.9],
     ['#solutions','solutions',4.1], ['#about','about',6.4], ['#faq','faq',2.5],
-    ['.catalog-top','banner',2.2], ['.catalog-body','directory',7.3],
     ['footer','footer',8.5], ['#example .inside','example',1.5], ['#brief .inside','brief',5.3]
   ];
   for(const [selector,shape,phase] of fields) {
