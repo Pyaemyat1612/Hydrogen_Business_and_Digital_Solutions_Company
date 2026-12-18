@@ -1,0 +1,9 @@
+HYDROGEN | DIGITAL & ERP READINESS
+Start with one process: project tracking, procurement, inventory, finance or another priority.
+[ ] Map the current steps, exceptions and who approves each one.
+[ ] Identify authoritative data sources and check them for duplicates.
+[ ] Separate must-have features from items that can wait.
+[ ] Define roles, minimum permissions and backup responsibilities.
+[ ] Choose a pilot team, baseline and pass/fail acceptance checks.
+[ ] Plan training, migration review and an approved rollback.
+Process / owner / baseline / acceptance test / decision date:

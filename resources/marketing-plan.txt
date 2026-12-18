@@ -1,0 +1,9 @@
+HYDROGEN | MARKETING PLAN TEMPLATE
+Campaign / owner / period:
+1. Objective and baseline: Business goal, metric, current level and target date.
+2. Audience and offer: Segment, problem, promise and proof.
+3. Channel and creative plan: Asset, audience, call to action and owner.
+4. Budget: Planned spend by channel, production and contingency.
+5. Tracking: Campaign IDs, conversions, qualification rules and source of truth.
+6. Review: Compare spend, qualified leads, conversions and incremental gross profit.
+7. Decision: Stop, improve or scale? Explain why and assign an owner.

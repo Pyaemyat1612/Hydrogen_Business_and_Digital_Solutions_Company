@@ -62,7 +62,7 @@
   function updateHeader() {
     $('#header').classList.toggle('scrolled',scrollY>4);
     if (!catalog.hidden) return;
-    const current = ['faq','about','solutions'].find(k=>$('#'+k).getBoundingClientRect().top < innerHeight*.37);
+    const current = ['resources','about','service-models','solutions'].find(k=>$('#'+k).getBoundingClientRect().top < innerHeight*.37);
     active(current || 'home');
   }
   window.addEventListener('scroll',updateHeader,{passive:true});
@@ -101,12 +101,22 @@
     $('#manual-copy').hidden=true;
     try {sessionStorage.setItem('hydrogen-services',JSON.stringify([...selected]));} catch {}
   }
+  let intent = '', activePackage = null;
+  function prepareBrief(button) {
+    intent = button.dataset.intent || '';
+    const ids = (button.dataset.services || '').split(' ').filter(id=>byId.has(id));
+    if (button.dataset.package) activePackage = {name:button.dataset.package, ids};
+    for (const id of ids) selected.add(id);
+    if (intent) $('#brief-options').open = true;
+    showBrief();
+  }
   function showBrief(){
+    $('#brief-title').textContent = intent==='quote'?'Request a quotation':intent==='consultation'?'Request a consultation':'Project brief';
     updateBrief();
     brief.showModal();
     brief.scrollTop=0;
   }
-  for(const button of all('[data-brief]')) button.onclick=showBrief;
+  for(const button of all('[data-brief]')) button.onclick=()=>prepareBrief(button);
   for(const button of all('[data-close]')) button.onclick=()=>button.closest('dialog').close();
   for(const dialog of [brief,example]) dialog.addEventListener('click',e=>{
     if(e.target!==dialog) return;
@@ -152,7 +162,16 @@
       return;
     }
     const [name,goal]=fields.map(field=>field.value.trim());
-    const lines=['Hello Hydrogen,','',goal];
+    const subject=intent==='quote'?'Hydrogen quotation request':intent==='consultation'?'Hydrogen consultation request':'Hydrogen project inquiry';
+    const lines=['Hello Hydrogen,','',subject,goal];
+    const optional=[['Company','company'],['Industry','industry'],['Preferred service model','model'],
+      ['Budget and currency','budget'],['Target timeline','timing'],['Expected outcome','outcome'],
+      ['Consultation topic','topic'],['Preferred time and time zone','time']];
+    if (activePackage?.ids.every(id=>selected.has(id))) lines.push('', 'Suggested package: '+activePackage.name);
+    for (const [label,id] of optional) {
+      const value=$('#brief-'+id).value.trim();
+      if (value) lines.push(label+': '+value);
+    }
     if(selected.size) lines.push('','Services of interest',...[...selected].map(id=>'• '+byId.get(id).name+' ('+id+')'));
     lines.push('','Thank you,',name);
     const content=lines.join('\n');
@@ -170,7 +189,7 @@
     if(action==='save'){
       const link=node('a');
       link.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
-      link.download='Hydrogen-project-brief.txt';
+      link.download=intent==='quote'?'Hydrogen-quotation-request.txt':intent==='consultation'?'Hydrogen-consultation-request.txt':'Hydrogen-project-brief.txt';
       link.click();
       setTimeout(()=>URL.revokeObjectURL(link.href),3000);
       status.textContent='Your brief is ready to save.';
@@ -183,7 +202,7 @@
         fallback();
       }
     } else {
-      const url=action==='wa'?'https://wa.me/959954355505?text='+encoded:'mailto:pyaephonemyat1612@gmail.com?subject=Hydrogen%20project%20inquiry&body='+encoded;
+      const url=action==='wa'?'https://wa.me/959954355505?text='+encoded:'mailto:pyaephonemyat1612@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encoded;
       if(url.length>2000) {
         status.textContent='Your brief is too long for a direct link. Copy or download it and use the contact details below.';
         fallback();
@@ -234,7 +253,8 @@
   }
   function render(append=false){
     const words=term.value.toLowerCase().split(/\s+/).map(compact).filter(Boolean);
-    const matches=index.filter(({item,terms,words:tokens})=>
+    const unsupported=term.value.trim()!=='' && words.length===0;
+    const matches=unsupported?[]:index.filter(({item,terms,words:tokens})=>
       (division==='all'||item.division===division) && (!category.value||category.value===item.category)
       && words.every(word=>['ai','it','pr','hr','ui','ux'].includes(word) ? tokens.has(word) : terms.some(field=>field.includes(word))));
     if(words.length) {
@@ -251,7 +271,7 @@
     results.append(...matches.slice(start,limit).map(({item})=>serviceRow(item)));
     if(!count){
       const empty = node('div','','empty');
-      empty.append(node('h2','No matching services'),node('p','Try a different keyword or reset your filters to see every service.'));
+      empty.append(node('h2','No matching services'),node('p',unsupported?'Use an English service keyword or a service ID, such as HYD-A01-001.':'Try a different keyword or reset your filters to see every service.'));
       results.append(empty);
     }
     $('#more').hidden=showed===count;
@@ -314,6 +334,15 @@
     });
   }
   window.addEventListener('hashchange',()=>route());
+  $('#roi-form').onsubmit = event => {
+    event.preventDefault();
+    const gain=$('#roi-gain').valueAsNumber, cost=$('#roi-cost').valueAsNumber;
+    const ratio=(gain-cost)/cost;
+    $('#roi-result').textContent=cost>0 && Number.isFinite(ratio)
+      ? 'Estimated marketing ROI: '+new Intl.NumberFormat('en',{style:'percent',maximumFractionDigits:2}).format(ratio)+'.'
+      : 'Enter a valid gross profit and a positive marketing cost.';
+  };
+  $('#roi-form').addEventListener('input',()=>{$('#roi-result').textContent='';});
   updateBrief();
   route(true);
 })();

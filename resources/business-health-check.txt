@@ -1,0 +1,11 @@
+HYDROGEN | BUSINESS HEALTH CHECK
+Business / date:
+Use 0 = unknown, 1 = needs attention, 2 = working well. Record one piece of evidence for each score.
+[ ] Offer: Can customers explain what makes your offer useful?
+[ ] Demand: Do you know which channels bring qualified inquiries?
+[ ] Sales: Can you see where opportunities stall?
+[ ] Delivery: Do owners, handoffs and acceptance criteria exist?
+[ ] Finance: Can you track margin and cash independently of sales?
+[ ] Data: Are key measures consistent across the team?
+Decide: Which gap has the highest impact and can be tested in 30 days?
+Baseline / first action / owner / review date:
