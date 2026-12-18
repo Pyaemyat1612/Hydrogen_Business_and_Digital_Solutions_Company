@@ -399,6 +399,10 @@
     svg.setAttribute('preserveAspectRatio','none');
     svg.setAttribute('aria-hidden','true');
     svg.setAttribute('focusable','false');
+    const writing=document.createElementNS(ns,'g');
+    writing.setAttribute('class','hydrogen-word-writing');
+    const chase=document.createElementNS(ns,'g');
+    chase.setAttribute('class','hydrogen-word-chase');
     for (const [letterIndex,contours] of wordLetters.entries()) {
       const letter=document.createElementNS(ns,'g');
       for (const contour of contours) {
@@ -406,14 +410,18 @@
         stroke.setAttribute('d',contour);
         stroke.setAttribute('pathLength','1');
         letter.append(stroke);
+        const light=stroke.cloneNode(false);
+        light.style.setProperty('--chase-phase',String(letterIndex * .12));
+        chase.append(light);
       }
       const fill=document.createElementNS(ns,'path');
       fill.setAttribute('class','hydrogen-word-fill');
       fill.setAttribute('d',contours.join(''));
       letter.style.setProperty('--letter-delay',`${letterIndex*145}ms`);
       letter.append(fill);
-      svg.append(letter);
+      writing.append(letter);
     }
+    svg.append(writing,chase);
     word.append(svg);
     wordObserver.observe(word);
   }
