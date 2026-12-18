@@ -294,6 +294,28 @@
   });
   highContrast.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
+  // One shared observer, so folded and offscreen catalogue cards never animate.
+  const cardObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('neon-in-view', entry.isIntersecting);
+  });
+  const cardSelectors = [
+    '.examples .frame', '#landing .hyd-card', '#standards .hyd-accord details', '.questions details',
+    '.catalog .stats-grid', '.catalog-service-models', '.catalog-division',
+    '.catalog-category', '.catalog-service-trigger-row'
+  ].join(',');
+  let cardNumber = 0;
+  for (const card of document.querySelectorAll(cardSelectors)) {
+    if (card.closest('[hidden]')) continue;
+    const host = card.matches('details') ? card.querySelector(':scope > summary') : card;
+    if (!host) continue;
+    const light = document.createElement('span');
+    light.className = 'hyd-neon-edge';
+    light.setAttribute('aria-hidden', 'true');
+    light.style.setProperty('--hyd-neon-delay', `-${(cardNumber++ % 7) * 1.3}s`);
+    card.classList.add('hyd-neon-card');
+    host.append(light);
+    cardObserver.observe(card);
+  }
   const dialogs = new MutationObserver(sync);
   document.querySelectorAll('dialog').forEach(d=>dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
   sync();
