@@ -156,3 +156,49 @@ footer .sonic-field::before{animation-duration:6s}
 @media(forced-colors:active){
   .sonic-field,.motion-switch,#header::before,#header::after,#nav.open::before,#reel .reel-scene::after{display:none}
 }
+
+/* Tilt the individual glass H in perspective; the ambient scene remains separate. */
+.hydrogen-glass-scene {
+  aspect-ratio: 1;
+  perspective: 1000px;
+  pointer-events: none;
+}
+.hydrogen-glass-plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 53%;
+  animation: hydrogen-glass-turn 10s ease-in-out infinite paused;
+}
+.hydrogen-glass-plate img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.catalog-sonic-art .hydrogen-glass-plate img { object-position: right center; }
+@keyframes hydrogen-glass-turn {
+  0%,100% { transform: rotateY(-12deg) rotateX(4deg) translateY(1px); }
+  50% { transform: rotateY(12deg) rotateX(-4deg) translateY(-7px); }
+}
+@supports (mask-image: url("assets/hydrogen-glass.webp")) {
+  .hydrogen-glass-plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: url("assets/hydrogen-glass.webp") center / contain no-repeat;
+    background: linear-gradient(112deg,transparent 43%,#48aaff40 48%,#d8f6ffb3 50%,#4ecbff36 52%,transparent 57%) 120% 50% / 275% 100% no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: hydrogen-glass-sweep 10s ease-in-out infinite paused;
+  }
+  .catalog-sonic-art .hydrogen-glass-plate::after { mask-position: right center; }
+}
+@keyframes hydrogen-glass-sweep {
+  0%,18% { background-position: 120% 50%; opacity: 0; }
+  30%,49% { opacity: .75; }
+  62%,100% { background-position: -20% 50%; opacity: 0; }
+}
+.background-active .hydrogen-glass-plate,
+.background-active .hydrogen-glass-plate::after { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .hydrogen-glass-plate, .hydrogen-glass-plate::after { animation: none; }
+  .hydrogen-glass-plate::after { display: none; }
+}
