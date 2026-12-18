@@ -229,10 +229,8 @@ footer .sonic-field::before{animation-duration:6s}
   color:#55adff;
   box-shadow:inset 0 0 0 1px #1e90ff54;
 }
-.questions .hyd-neon-card {border-radius:10px}
-.questions .hyd-neon-edge {inset:3px -7px}
-.catalog-service-trigger-row .hyd-neon-edge {--hyd-neon-width:1px;--hyd-neon-opacity:.72;--hyd-neon-speed:12s}
-.catalog-division > .hyd-neon-edge, .examples .frame > .hyd-neon-edge {--hyd-neon-width:1.65px}
+.hyd-neon-edge:not(.examples .frame > .hyd-neon-edge) {display:none}
+.examples .frame > .hyd-neon-edge {--hyd-neon-width:1.65px}
 @supports (mask-composite:exclude) {
   .hyd-neon-edge {
     box-shadow:none;

@@ -294,15 +294,11 @@
   });
   highContrast.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
-  // One shared observer, so folded and offscreen catalogue cards never animate.
+  // Photo frames have no native border; keep a single edge on these only.
   const cardObserver = new IntersectionObserver(entries => {
     for (const entry of entries) entry.target.classList.toggle('neon-in-view', entry.isIntersecting);
   });
-  const cardSelectors = [
-    '.examples .frame', '#landing .hyd-card', '#standards .hyd-accord details', '.questions details',
-    '.catalog .stats-grid', '.catalog-service-models', '.catalog-division',
-    '.catalog-category', '.catalog-service-trigger-row'
-  ].join(',');
+  const cardSelectors = '.examples .frame';
   let cardNumber = 0;
   for (const card of document.querySelectorAll(cardSelectors)) {
     if (card.closest('[hidden]')) continue;
