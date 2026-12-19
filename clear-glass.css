@@ -1,0 +1,45 @@
+/* Hydrogen clear glass surfaces. One still border on each card. */
+body.clear-glass {
+  --frost-fill:transparent;
+  --frost-raised:transparent;
+  --frost-line:#b4daff62;
+  --frost-shadow:0 14px 35px -20px #020812d9;
+}
+.clear-glass #header {background:#0d1b2ce0; border-bottom:1px solid #a0c9f534;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+.clear-glass #header::before,.clear-glass #header::after,.clear-glass #nav.open::before,.clear-glass .hyd-neon-edge {display:none;}
+.clear-glass :is(.hero-copy,.division-grid a,#solutions .examples button,.hyd-card,.hyd-steps li,#standards details,.catalog-header,.catalog-service-models,.catalog-division,.catalog-category,.catalog-service-trigger-row,.catalog .hydrogen-service-stats .stat-card){
+  background:var(--frost-fill);border:1px solid var(--frost-line);box-shadow:var(--frost-shadow);
+}
+.clear-glass :is(.hero-copy,.division-grid a,.hyd-card,.catalog-header,.catalog-service-models,.catalog-division) {
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.clear-glass #home .hero-copy {border-radius:clamp(18px,2.3vw,30px);padding:clamp(1.05rem,3vw,2.9rem);background:var(--frost-raised);max-width:min(100%,700px);}
+.clear-glass #home h1 {font-size:clamp(2.2rem,5.2vw,5.35rem);}
+.clear-glass #home .hero-copy p {max-width:32ch;margin-block-start:.9em;}
+.clear-glass #home .hero-buttons {margin-top:1.35em;}
+.clear-glass .division-grid {gap:clamp(.5rem,1.15vw,1.2rem);}
+.clear-glass .division-grid a {min-height:112px;padding:.7rem .25rem;border-radius:16px;}
+.clear-glass .division-grid a::before {display:none;}
+.clear-glass #solutions .examples button {border-radius:20px;padding:.5rem;overflow:hidden;text-align:left;}
+.clear-glass #solutions .examples .frame {border-radius:13px;}
+.clear-glass #solutions .examples .ex-title {padding:.68rem .65rem .45rem;}
+.clear-glass .catalog-header {padding:clamp(1rem,3vw,2rem);border-radius:24px;}
+.clear-glass .catalog .hydrogen-service-stats {background:none;border:0;box-shadow:none;gap:clamp(.35rem,1vw,.8rem);padding:0;}
+.clear-glass .catalog .hydrogen-service-stats .stat-card {border-radius:12px;min-width:0;}
+.clear-glass .catalog-category,.catalog-service-trigger-row {box-shadow:none;}
+.clear-glass .catalog :is(.catalog-division,.catalog-category,.catalog-service-trigger-row)::after {content:none;}
+.clear-glass .catalog-service-trigger-row {background:transparent;}
+.clear-glass .catalog-category[open] {background:transparent;}
+.clear-glass .catalog :is(.catalog-nav a,.catalog-service-trigger):focus-visible,.clear-glass .division-grid a:focus-visible {outline:2px solid #9bd5ff;outline-offset:3px;}
+@media(hover:hover){
+ .clear-glass .division-grid a:hover,.clear-glass #solutions .examples button:hover {background:var(--frost-raised);border-color:#b5dcffa0;}
+}
+@media(max-width:720px){
+ .clear-glass #home .hero-copy {width:100%;}
+ .clear-glass #home .hero-buttons {flex-wrap:wrap;gap:.8rem;}
+ .clear-glass .division-grid a {font-size:.875rem;min-height:96px;}
+}
+@media(forced-colors:active){
+ .clear-glass :is(.hero-copy,.division-grid a,#solutions .examples button,.hyd-card,.hyd-steps li,#standards details,.catalog-header,.catalog-service-models,.catalog-division,.catalog-category,.catalog-service-trigger-row,.catalog .hydrogen-service-stats .stat-card){border-color:CanvasText;}
+}
+
